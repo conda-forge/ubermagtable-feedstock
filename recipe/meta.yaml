@@ -1,13 +1,13 @@
 {% set name = "ubermagtable" %}
-{% set version = "0.62.0" %}
+{% set version = "0.63.0" %}
 
 package:
   name: {{ name|lower }}
   version: {{ version }}
 
 source:
-  url: https://pypi.org/packages/source/{{ name[0] }}/{{ name }}/{{ name.replace('_', '-') }}-{{ version }}.tar.gz
-  sha256: 531c711b466f8bf7a1fda634c2f92a6ec19599e1680501662c2106caccaeea98
+  url: https://files.pythonhosted.org/packages/source/{{ name[0] }}/{{ name }}/{{ name.replace('_', '-') }}-{{ version }}.tar.gz
+  sha256: 85dd3502f0870a3ea6f2edc9cb85a48656fc41a1328257eb7f914743e6932eb2
 
 build:
   noarch: python
@@ -18,9 +18,10 @@ requirements:
   host:
     - python {{ python_min }}
     - pip
+    - setuptools
   run:
     - python >={{ python_min }}
-    - ubermagutil >=0.64.0
+    - ubermagutil >=0.64.1
     - matplotlib-base >=3.3
     - pandas >=1.1
     - ipywidgets >=7.5
